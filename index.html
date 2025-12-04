@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ascii Screensaver Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-theme="terminal">
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Ascii Screensaver Studio</p>
+          <h1>Preset builder for terminal style art</h1>
+          <p class="lede">
+            Mix spirals, mazes, cubes, and experimental glyphs. Animate them
+            with drifts, bounces, pulses, and full-screen resets to craft your
+            favorite retro screensavers.
+          </p>
+        </div>
+        <div class="header-actions">
+          <button id="randomizeBtn" class="ghost-btn">Shuffle preset</button>
+          <div class="header-select">
+            <label for="themeSelect">Theme</label>
+            <select id="themeSelect"></select>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="control-panel">
+          <div class="control-group">
+            <label for="presetSelect">Preset</label>
+            <select id="presetSelect"></select>
+          </div>
+          <div class="control-group">
+            <label for="patternSelect">Pattern</label>
+            <select id="patternSelect"></select>
+          </div>
+          <div class="control-group">
+            <label for="motionSelect">Motion</label>
+            <select id="motionSelect"></select>
+          </div>
+          <div class="control-row">
+            <div class="control-group compact">
+              <label for="densityRange">Density</label>
+              <input
+                id="densityRange"
+                type="range"
+                min="0.2"
+                max="1.2"
+                step="0.05"
+                value="0.7"
+              />
+            </div>
+            <div class="control-group compact">
+              <label for="speedRange">Speed</label>
+              <input
+                id="speedRange"
+                type="range"
+                min="0.4"
+                max="2.0"
+                step="0.05"
+                value="1"
+              />
+            </div>
+          </div>
+          <div class="control-row">
+            <div class="control-group">
+              <label for="charsetSelect">Character set</label>
+              <select id="charsetSelect"></select>
+            </div>
+            <div class="control-group colors">
+              <label>Accent colors</label>
+              <div class="color-pickers">
+                <input id="colorPrimary" type="color" value="#33ffcc" />
+                <input id="colorSecondary" type="color" value="#ff00aa" />
+              </div>
+            </div>
+          </div>
+          <div class="control-group">
+            <label for="notesInput">Preset notes</label>
+            <textarea
+              id="notesInput"
+              placeholder="Describe your vibe..."
+              rows="2"
+            ></textarea>
+          </div>
+        </section>
+
+        <section class="preview-panel">
+          <div class="preview-header">
+            <div>
+              <p class="eyebrow">Ascii preview</p>
+              <h2 id="previewTitle">Neon Spiral Drift</h2>
+            </div>
+            <div class="preview-meta">
+              <span id="presetTheme">terminal theme</span>
+              <span id="presetBehavior">drift motion</span>
+            </div>
+          </div>
+
+          <div class="ascii-frame">
+            <pre id="asciiDisplay"></pre>
+          </div>
+          <div class="legend">
+            <div>
+              <span class="legend-dot primary"></span>
+              <p>Primary tint</p>
+            </div>
+            <div>
+              <span class="legend-dot secondary"></span>
+              <p>Secondary tint</p>
+            </div>
+            <div>
+              <span class="legend-dot motion"></span>
+              <p>Motion pulse</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
